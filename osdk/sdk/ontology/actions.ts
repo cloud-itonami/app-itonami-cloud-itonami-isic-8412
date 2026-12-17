@@ -1,5 +1,3 @@
-export { finalizeLicensingDraft } from './actions/finalizeLicensingDraft.js';
-export { logComplianceViolation } from './actions/logComplianceViolation.js';
-export { registerProviderVerification } from './actions/registerProviderVerification.js';
-export { scheduleRegulatoryInspection } from './actions/scheduleRegulatoryInspection.js';
-export { sealAuditTrailEntry } from './actions/sealAuditTrailEntry.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
