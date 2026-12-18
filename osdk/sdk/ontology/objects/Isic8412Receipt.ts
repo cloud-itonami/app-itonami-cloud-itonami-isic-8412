@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProviderRegistration } from './ProviderRegistration.js';
-import type { ViolationLog } from './ViolationLog.js';
+import type { Isic8412SchemeEntry } from './Isic8412SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace InspectionSchedule {
+export namespace Isic8412Receipt {
   export type PropertyKeys =
-    | 'completionStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
-    | 'findingsCount'
     | 'governanceStatus'
-    | 'inspectionScope'
-    | 'inspectorId'
-    | 'isUrgent'
-    | 'scheduledDate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly generatedViolations: ViolationLog.ObjectSet;
-    readonly providerRegistration: $SingleLinkAccessor<ProviderRegistration>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic8412SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletionStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completionStatus: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,21 +58,9 @@ export namespace InspectionSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FindingsCount'
-     */
-    readonly findingsCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +70,39 @@ export namespace InspectionSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'InspectionScope'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly inspectionScope: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InspectorId'
+     *   display name: 'ReceiptId'
      */
-    readonly inspectorId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'IsUrgent'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isUrgent: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledDate'
+     *   display name: 'RootCid'
      */
-    readonly scheduledDate: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace InspectionSchedule {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<InspectionSchedule, InspectionSchedule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8412Receipt, Isic8412Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InspectionSchedule.Props = keyof InspectionSchedule.Props,
-  > = $Osdk.Instance<InspectionSchedule, OPTIONS, K>;
+    K extends keyof Isic8412Receipt.Props = keyof Isic8412Receipt.Props,
+  > = $Osdk.Instance<Isic8412Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InspectionSchedule.Props = keyof InspectionSchedule.Props,
+    K extends keyof Isic8412Receipt.Props = keyof Isic8412Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface InspectionSchedule extends $ObjectTypeDefinition {
+export interface Isic8412Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'InspectionSchedule';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic8412Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: InspectionSchedule.ObjectSet;
-    props: InspectionSchedule.Props;
-    linksType: InspectionSchedule.Links;
-    strictProps: InspectionSchedule.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'InspectionSchedule';
-    description: 'A scheduled regulatory inspection for a provider facility, including scope, inspector assignment, and outcome tracking.';
-    displayName: 'Inspection Schedule Entry';
+    objectSet: Isic8412Receipt.ObjectSet;
+    props: Isic8412Receipt.Props;
+    linksType: Isic8412Receipt.Links;
+    strictProps: Isic8412Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic8412Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-8412.';
+    displayName: 'ISIC-8412 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface InspectionSchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      generatedViolations: $ObjectMetadata.Link<ViolationLog, true>;
-      providerRegistration: $ObjectMetadata.Link<ProviderRegistration, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic8412SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletionStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      completionStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,21 +193,9 @@ export interface InspectionSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FindingsCount'
-       */
-      findingsCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +205,39 @@ export interface InspectionSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InspectionScope'
+       *   display name: 'OntologyVerificationState'
        */
-      inspectionScope: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InspectorId'
+       *   display name: 'ReceiptId'
        */
-      inspectorId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsUrgent'
+       *   display name: 'RepositoryAnchorId'
        */
-      isUrgent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledDate'
+       *   display name: 'RootCid'
        */
-      scheduledDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface InspectionSchedule extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.InspectionSchedule';
+    rid: 'ri.Isic8412Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const InspectionSchedule = {
+export const Isic8412Receipt = {
   type: 'object',
-  apiName: 'InspectionSchedule',
+  apiName: 'Isic8412Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.InspectionSchedule',
+    rid: 'ri.Isic8412Receipt',
   },
-} satisfies InspectionSchedule & { internalDoNotUseMetadata: { rid: string } } as InspectionSchedule;
+} satisfies Isic8412Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic8412Receipt;
